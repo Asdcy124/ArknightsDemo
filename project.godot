@@ -13,7 +13,7 @@ config_version=5
 config/name="ArknightsDemo"
 run/main_scene="uid://c8dfsvjgoucou"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
-config/icon="uid://bjyucbqbypdif"
+config/icon="uid://brpu5vuwujs5b"
 
 [display]
 

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cw03d2qwcdoun" path="res://敌人/敌人.tscn" id="3_bgeyi"]
 [ext_resource type="PackedScene" uid="uid://bvxgkmq8uhnpx" path="res://敌人生成器/敌人生成器.tscn" id="4_jdg3v"]
 [ext_resource type="Script" uid="uid://cws0ybjbvtkf3" path="res://敌人生成器/敌人生成器资源.cs" id="5_e5tje"]
+[ext_resource type="PackedScene" uid="uid://clww3tbdm57mx" path="res://角色/角色.tscn" id="6_jfykp"]
 
 [sub_resource type="Resource" id="Resource_e5tje"]
 script = ExtResource("5_e5tje")
@@ -71,11 +72,11 @@ metadata/_edit_lock_ = true
 position = Vector2(152, 56)
 gizmo_extents = 8.0
 
-[node name="敌人" type="Node2D" parent="." unique_id=511959429]
+[node name="敌方" type="Node2D" parent="." unique_id=511959429]
 metadata/_edit_lock_ = true
 
 [node name="敌人生成器" parent="." unique_id=1032906562 node_paths=PackedStringArray("敌人结点存放处", "初始红门位置", "目标蓝门标记点", "路径") instance=ExtResource("4_jdg3v")]
-"敌人结点存放处" = NodePath("../敌人")
+"敌人结点存放处" = NodePath("../敌方")
 "初始红门位置" = NodePath("../红蓝门/红门")
 "目标蓝门标记点" = NodePath("../红蓝门/蓝门")
 "路径" = NodePath("敌人路径")
@@ -86,3 +87,11 @@ metadata/_edit_lock_ = true
 visible = false
 curve = SubResource("Curve2D_bgeyi")
 metadata/_edit_lock_ = true
+
+[node name="友方" type="Node2D" parent="." unique_id=2071487813]
+metadata/_edit_lock_ = true
+
+[node name="角色" parent="友方" unique_id=2083507985 instance=ExtResource("6_jfykp")]
+position = Vector2(72, 40)
+collision_layer = 0
+collision_mask = 2

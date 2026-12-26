@@ -23,7 +23,6 @@ public partial class 敌人 : CharacterBody2D
             Velocity = GlobalPosition.DirectionTo(下一个路径点) * 移动速度;
     }
 
-
     public override void _PhysicsProcess(double delta)
     {
         //到达蓝门
@@ -32,14 +31,6 @@ public partial class 敌人 : CharacterBody2D
             Velocity = Vector2.Zero;
             this.EmitSignal(SignalName.到达蓝门);
             return;
-        }
-
-        //向下一个路径点移动
-        if (GlobalPosition.Round() == 下一个路径点.Round())
-        {
-            路径点Array.RemoveAt(0);
-            if (路径点Array.Count == 0) Velocity = Vector2.Zero;
-            else Velocity = GlobalPosition.DirectionTo(下一个路径点) * 移动速度;
         }
 
         MoveAndSlide();
@@ -51,4 +42,5 @@ public partial class 敌人 : CharacterBody2D
         GD.Print("到达蓝门");
         QueueFree();
     }
+
 }

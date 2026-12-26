@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://clww3tbdm57mx"]
+
+[ext_resource type="Texture2D" uid="uid://ctrwnlbh6id00" path="res://资源/tilemap_packed.png" id="1_xxa8d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6f17"]
+size = Vector2(16, 16)
+
+[node name="角色" type="Area2D" unique_id=2083507985]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680376883]
+texture = ExtResource("1_xxa8d")
+region_enabled = true
+region_rect = Rect2(0, 128, 16, 16)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1577314465]
+visible = false
+shape = SubResource("RectangleShape2D_d6f17")

@@ -20,9 +20,7 @@ public partial class 敌人生成器 : Node2D
             时间Array.Add(资源.时间);
     }
 
-
     public double 时间;
-
     public override void _Process(double delta)
     {
         //所有敌人都生成完毕
