@@ -26,7 +26,7 @@ shape = SubResource("CircleShape2D_d6f17")
 
 [node name="状态机管理器" type="Node" parent="." unique_id=1896910094 node_paths=PackedStringArray("初始状态")]
 script = ExtResource("3_di0qx")
-"初始状态" = NodePath("移动状态")
+"初始状态" = NodePath("空闲状态")
 metadata/_custom_type_script = "uid://cb72u72twrbvc"
 
 [node name="空闲状态" type="Node" parent="状态机管理器" unique_id=532078735]
@@ -34,6 +34,5 @@ script = ExtResource("4_5qadw")
 metadata/_custom_type_script = "uid://cj07np5uvswsi"
 
 [node name="移动状态" type="Node" parent="状态机管理器" unique_id=1325410712]
-process_physics_priority = -1
 script = ExtResource("5_11yjt")
 metadata/_custom_type_script = "uid://cj07np5uvswsi"

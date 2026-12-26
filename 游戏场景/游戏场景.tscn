@@ -72,6 +72,14 @@ metadata/_edit_lock_ = true
 position = Vector2(152, 56)
 gizmo_extents = 8.0
 
+[node name="友方" type="Node2D" parent="." unique_id=2071487813]
+metadata/_edit_lock_ = true
+
+[node name="角色" parent="友方" unique_id=2083507985 instance=ExtResource("6_jfykp")]
+position = Vector2(72, 40)
+collision_layer = 0
+collision_mask = 2
+
 [node name="敌方" type="Node2D" parent="." unique_id=511959429]
 metadata/_edit_lock_ = true
 
@@ -87,11 +95,3 @@ metadata/_edit_lock_ = true
 visible = false
 curve = SubResource("Curve2D_bgeyi")
 metadata/_edit_lock_ = true
-
-[node name="友方" type="Node2D" parent="." unique_id=2071487813]
-metadata/_edit_lock_ = true
-
-[node name="角色" parent="友方" unique_id=2083507985 instance=ExtResource("6_jfykp")]
-position = Vector2(72, 40)
-collision_layer = 0
-collision_mask = 2

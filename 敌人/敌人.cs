@@ -5,12 +5,7 @@ using Godot.Collections;
 
 public partial class 敌人 : CharacterBody2D
 {
-    [Export] public Marker2D 初始红门位置;
-    [Export] public Marker2D 目标蓝门标记点;
-    [Export] public Path2D 路径;
-    public Array<Vector2> 路径点Array = new();
-    public Vector2 下一个路径点 => 路径点Array[0];//可能为空
-    [Export] public float 移动速度 = 80f;
+    [Export] public float 移动速度 = 16f;
     public override void _Ready()
     {
         到达蓝门 += On_到达蓝门;
@@ -36,11 +31,21 @@ public partial class 敌人 : CharacterBody2D
         MoveAndSlide();
     }
 
+
+    #region 路径相关
+    [Export] public Marker2D 初始红门位置;
+    [Export] public Marker2D 目标蓝门标记点;
+    [Export] public Path2D 路径;
+    public Array<Vector2> 路径点Array = new();
+    public Vector2 下一个路径点 => 路径点Array[0];//可能为空
+
     [Signal] public delegate void 到达蓝门EventHandler();
     public void On_到达蓝门()
     {
         GD.Print("到达蓝门");
         QueueFree();
     }
+
+    #endregion
 
 }

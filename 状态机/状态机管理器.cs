@@ -32,7 +32,7 @@ public partial class 状态机管理器 : Node
     public void 同步共享数据(状态机共享数据 共享数据)
     {
         状态机共享数据 = 共享数据;
-        GD.Print(状态机共享数据 == null);
+        GD.Print("状态机共享数据 == null");
         foreach (状态机 状态机 in 状态机数组)
             状态机.共享数据 = 共享数据;
     }
