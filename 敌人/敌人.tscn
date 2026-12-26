@@ -7,7 +7,9 @@
 radius = 4.0
 
 [node name="敌人" type="CharacterBody2D" unique_id=1363404363]
+collision_layer = 2
 script = ExtResource("1_5ltqj")
+"移动速度" = 16.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=536553715]
 scale = Vector2(0.8, 0.8)

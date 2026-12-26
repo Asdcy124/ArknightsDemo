@@ -5,6 +5,7 @@ using Godot.Collections;
 
 public partial class 敌人 : CharacterBody2D
 {
+    [Export] public Marker2D 初始红门位置;
     [Export] public Marker2D 目标蓝门标记点;
     [Export] public Path2D 路径;
     public Array<Vector2> 路径点Array = new();
@@ -13,6 +14,8 @@ public partial class 敌人 : CharacterBody2D
     public override void _Ready()
     {
         到达蓝门 += On_到达蓝门;
+
+        if (初始红门位置 != null) GlobalPosition = 初始红门位置.GlobalPosition;
 
         for (int i = 0; i < 路径.Curve.PointCount; i++)
             路径点Array.Add(路径.ToGlobal(路径.Curve.GetPointPosition(i)));
