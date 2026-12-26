@@ -1,11 +1,24 @@
 [gd_scene format=4 uid="uid://c8dfsvjgoucou"]
 
-[ext_resource type="TileSet" uid="uid://bivv422ftl4qo" path="res://资源/瓦片图集.tres" id="1_oyh54"]
+[ext_resource type="TileSet" uid="uid://bivv422ftl4qo" path="res://资源/瓦片图集_14仿16.tres" id="1_oyh54"]
 [ext_resource type="Script" uid="uid://kn8fe51soqv6" path="res://游戏场景/游戏场景摄像机.cs" id="2_enhk4"]
+[ext_resource type="PackedScene" uid="uid://cw03d2qwcdoun" path="res://敌人/敌人.tscn" id="3_bgeyi"]
+[ext_resource type="PackedScene" uid="uid://bvxgkmq8uhnpx" path="res://敌人生成器/敌人生成器.tscn" id="4_jdg3v"]
+
+[sub_resource type="Curve2D" id="Curve2D_bgeyi"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 152, 56, 0, 0, 0, 0, 120, 56, 0, 0, 0, 0, 120, 40, 0, 0, 0, 0, 136, 40, 0, 0, 0, 0, 136, 56, 0, 0, 0, 0, 120, 56, 0, 0, 0, 0, 120, 40, 0, 0, 0, 0, 72, 40, 0, 0, 0, 0, 72, 56, 0, 0, 0, 0, 40, 56, 0, 0, 0, 0, 40, 40, 0, 0, 0, 0, 24, 40)
+}
+point_count = 12
 
 [node name="游戏场景" type="Node2D" unique_id=1490276859]
 metadata/_edit_lock_ = true
-metadata/_edit_vertical_guides_ = [187.0]
+
+[node name="游戏场景摄像机" type="Camera2D" parent="." unique_id=699347872 node_paths=PackedStringArray("瓦片地图")]
+position = Vector2(93.5, 51)
+zoom = Vector2(2, 2)
+script = ExtResource("2_enhk4")
+"瓦片地图" = NodePath("../瓦片地图")
 
 [node name="瓦片地图" type="Node2D" parent="." unique_id=1364637350]
 metadata/_edit_group_ = true
@@ -27,8 +40,31 @@ tile_set = ExtResource("1_oyh54")
 tile_map_data = PackedByteArray("AAABAAEAAAAEAAMAAAAAAAEAAAAEAAMAAAAAAAAAAAAEAAMAAAABAAAAAAAEAAMAAAACAAAAAAAEAAMAAAADAAAAAAAEAAMAAAAEAAAAAAAEAAMAAAAFAAAAAAAEAAMAAAAGAAAAAAAEAAMAAAAHAAAAAAAEAAMAAAAIAAAAAAAEAAMAAAAJAAAAAAAEAAMAAAAKAAAAAAAEAAMAAAAKAAEAAAAEAAMAAAAJAAEAAAAEAAMAAAAJAAIAAAAEAAMAAAAKAAIAAAAEAAMAAAAKAAMAAAAEAAMAAAAKAAQAAAAEAAMAAAAKAAUAAAAEAAMAAAAJAAUAAAAEAAMAAAAIAAUAAAAEAAMAAAAHAAUAAAAEAAMAAAAGAAUAAAAEAAMAAAAFAAUAAAAEAAMAAAAEAAUAAAAEAAMAAAADAAUAAAAEAAMAAAACAAUAAAAEAAMAAAABAAUAAAAEAAMAAAAAAAUAAAAEAAMAAAAAAAQAAAAEAAMAAAAAAAMAAAAEAAMAAAAAAAIAAAAEAAMAAAABAAMAAAAEAAMAAAABAAQAAAAEAAMAAAAJAAQAAAAEAAMAAAA=")
 tile_set = ExtResource("1_oyh54")
 
-[node name="游戏场景摄像机" type="Camera2D" parent="." unique_id=699347872 node_paths=PackedStringArray("瓦片地图")]
-position = Vector2(93.5, 51)
-zoom = Vector2(2, 2)
-script = ExtResource("2_enhk4")
-"瓦片地图" = NodePath("../瓦片地图")
+[node name="红蓝门" type="Node2D" parent="." unique_id=662341199]
+metadata/_edit_lock_ = true
+
+[node name="蓝门" type="Marker2D" parent="红蓝门" unique_id=1198077722]
+position = Vector2(24, 40)
+gizmo_extents = 8.0
+metadata/_edit_lock_ = true
+
+[node name="红门" type="Marker2D" parent="红蓝门" unique_id=173612357]
+position = Vector2(152, 56)
+gizmo_extents = 8.0
+
+[node name="敌人" type="Node2D" parent="." unique_id=511959429]
+metadata/_edit_lock_ = true
+
+[node name="敌人" parent="敌人" unique_id=1363404363 node_paths=PackedStringArray("目标蓝门标记点", "路径") instance=ExtResource("3_bgeyi")]
+position = Vector2(152, 56)
+"目标蓝门标记点" = NodePath("../../红蓝门/蓝门")
+"路径" = NodePath("../../敌人生成器/敌人路径")
+"移动速度" = 16.0
+
+[node name="敌人生成器" parent="." unique_id=1032906562 instance=ExtResource("4_jdg3v")]
+metadata/_edit_lock_ = true
+
+[node name="敌人路径" type="Path2D" parent="敌人生成器" unique_id=1499454520]
+visible = false
+curve = SubResource("Curve2D_bgeyi")
+metadata/_edit_lock_ = true

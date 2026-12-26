@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cw03d2qwcdoun"]
+
+[ext_resource type="Script" uid="uid://cjhxqjuv4qdwa" path="res://敌人/敌人.cs" id="1_5ltqj"]
+[ext_resource type="Texture2D" uid="uid://ctrwnlbh6id00" path="res://资源/tilemap_packed.png" id="1_l4dp6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d6f17"]
+radius = 4.0
+
+[node name="敌人" type="CharacterBody2D" unique_id=1363404363]
+script = ExtResource("1_5ltqj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=536553715]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_l4dp6")
+region_enabled = true
+region_rect = Rect2(48, 160, 16, 16)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1186573076]
+shape = SubResource("CircleShape2D_d6f17")

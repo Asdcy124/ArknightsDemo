@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvxgkmq8uhnpx"]
+
+[ext_resource type="Script" uid="uid://dacv7xl5g36ob" path="res://敌人生成器/敌人生成器.cs" id="1_jncxu"]
+
+[node name="敌人生成器" type="Node2D" unique_id=1032906562]
+script = ExtResource("1_jncxu")
