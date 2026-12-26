@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dyidt8ym3t5wn"]
+
+[ext_resource type="PackedScene" uid="uid://clww3tbdm57mx" path="res://角色/角色.tscn" id="1_qana0"]
+[ext_resource type="Resource" uid="uid://cw2k7xe1q0lg1" path="res://角色/角色数据资源/重装/黑角.tres" id="2_e2w5b"]
+
+[node name="黑角" unique_id=2083507985 instance=ExtResource("1_qana0")]
+"源数据" = ExtResource("2_e2w5b")

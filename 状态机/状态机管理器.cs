@@ -23,6 +23,8 @@ public partial class 状态机管理器 : Node
     public 状态机 当前状态;
     public void 切换状态(string 下个状态)
     {
+        if (当前状态 == 状态机字典[下个状态]) return;
+
         当前状态.退出状态();
         当前状态 = 状态机字典[下个状态];
         当前状态.进入状态();

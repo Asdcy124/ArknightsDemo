@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="角色数据资源" format=3 uid="uid://cw2k7xe1q0lg1"]
+
+[ext_resource type="Script" uid="uid://b6b477v52eya6" path="res://角色/角色数据资源/角色数据资源.cs" id="1_q6h1a"]
+[ext_resource type="Texture2D" uid="uid://ctrwnlbh6id00" path="res://资源/tilemap_packed.png" id="2_bwq3v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r7x5"]
+atlas = ExtResource("2_bwq3v")
+region = Rect2(0, 128, 16, 16)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_q6h1a")
+"图像" = SubResource("AtlasTexture_4r7x5")
+"名称" = "黑角"
+"生命值" = 1760
+"攻击力" = 240
+"防御力" = 355
+"部署费用" = 12
+"阻挡数" = 3
+"攻击范围" = Array[Vector2i]([Vector2i(0, 0)])

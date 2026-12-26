@@ -27,7 +27,7 @@ public partial class 敌人生成器 : Node2D
         if (时间Array.Count <= 0)
         {
             SetProcess(false);
-            QueueFree();
+            // QueueFree(); // 路径结点还在你下面呢.
             return;
         }
 

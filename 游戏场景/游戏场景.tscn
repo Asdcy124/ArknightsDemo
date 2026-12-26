@@ -3,9 +3,9 @@
 [ext_resource type="TileSet" uid="uid://bivv422ftl4qo" path="res://资源/瓦片图集_14仿16.tres" id="1_oyh54"]
 [ext_resource type="Script" uid="uid://kn8fe51soqv6" path="res://游戏场景/游戏场景摄像机.cs" id="2_enhk4"]
 [ext_resource type="PackedScene" uid="uid://cw03d2qwcdoun" path="res://敌人/敌人.tscn" id="3_bgeyi"]
+[ext_resource type="PackedScene" uid="uid://dyidt8ym3t5wn" path="res://角色/角色数据资源/重装/黑角.tscn" id="3_jfykp"]
 [ext_resource type="PackedScene" uid="uid://bvxgkmq8uhnpx" path="res://敌人生成器/敌人生成器.tscn" id="4_jdg3v"]
 [ext_resource type="Script" uid="uid://cws0ybjbvtkf3" path="res://敌人生成器/敌人生成器资源.cs" id="5_e5tje"]
-[ext_resource type="PackedScene" uid="uid://clww3tbdm57mx" path="res://角色/角色.tscn" id="6_jfykp"]
 
 [sub_resource type="Resource" id="Resource_e5tje"]
 script = ExtResource("5_e5tje")
@@ -23,6 +23,12 @@ metadata/_custom_type_script = "uid://cws0ybjbvtkf3"
 script = ExtResource("5_e5tje")
 "敌人" = ExtResource("3_bgeyi")
 "时间" = 12.0
+metadata/_custom_type_script = "uid://cws0ybjbvtkf3"
+
+[sub_resource type="Resource" id="Resource_2y70c"]
+script = ExtResource("5_e5tje")
+"敌人" = ExtResource("3_bgeyi")
+"时间" = 12.5
 metadata/_custom_type_script = "uid://cws0ybjbvtkf3"
 
 [sub_resource type="Curve2D" id="Curve2D_bgeyi"]
@@ -75,10 +81,8 @@ gizmo_extents = 8.0
 [node name="友方" type="Node2D" parent="." unique_id=2071487813]
 metadata/_edit_lock_ = true
 
-[node name="角色" parent="友方" unique_id=2083507985 instance=ExtResource("6_jfykp")]
+[node name="黑角" parent="友方" unique_id=2083507985 instance=ExtResource("3_jfykp")]
 position = Vector2(72, 40)
-collision_layer = 0
-collision_mask = 2
 
 [node name="敌方" type="Node2D" parent="." unique_id=511959429]
 metadata/_edit_lock_ = true
@@ -88,7 +92,7 @@ metadata/_edit_lock_ = true
 "初始红门位置" = NodePath("../红蓝门/红门")
 "目标蓝门标记点" = NodePath("../红蓝门/蓝门")
 "路径" = NodePath("敌人路径")
-"敌人生成器资源Array" = Array[Object]([SubResource("Resource_e5tje"), SubResource("Resource_mqkym"), SubResource("Resource_bweqq")])
+"敌人生成器资源Array" = Array[Object]([SubResource("Resource_e5tje"), SubResource("Resource_mqkym"), SubResource("Resource_bweqq"), SubResource("Resource_2y70c")])
 metadata/_edit_lock_ = true
 
 [node name="敌人路径" type="Path2D" parent="敌人生成器" unique_id=1499454520]

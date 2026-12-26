@@ -10,6 +10,8 @@ public partial class 敌人 : CharacterBody2D
     {
         到达蓝门 += On_到达蓝门;
 
+        状态机管理器 = GetNode<状态机管理器>("状态机管理器");
+
         if (初始红门位置 != null) GlobalPosition = 初始红门位置.GlobalPosition;
 
         for (int i = 0; i < 路径.Curve.PointCount; i++)
@@ -47,5 +49,27 @@ public partial class 敌人 : CharacterBody2D
     }
 
     #endregion
+
+    public 状态机管理器 状态机管理器;
+
+    #region 战斗相关
+    public 角色战斗属性 战斗属性;
+    public void 受到伤害(角色 攻击者, int 伤害量)
+    {
+        // 战斗属性.当前生命值 -= 伤害量;
+        QueueFree();
+    }
+
+    public void 造成伤害(角色 被攻击者)
+    {
+        被攻击者.受到伤害(this, 战斗属性.当前攻击力);
+    }
+
+    public void 受到阻挡(角色 角色)
+    {
+        状态机管理器.切换状态("敌人_阻挡状态");
+    }
+    #endregion
+
 
 }

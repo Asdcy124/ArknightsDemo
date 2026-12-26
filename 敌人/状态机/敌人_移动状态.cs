@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class 移动状态 : 敌人状态机
+public partial class 敌人_移动状态 : 敌人状态机
 {
     // public override void _Ready()
     // {
@@ -18,13 +18,18 @@ public partial class 移动状态 : 敌人状态机
         if (敌人.GlobalPosition.Round() == 敌人.下一个路径点.Round())
         {
             敌人.路径点Array.RemoveAt(0);
-            if (敌人.路径点Array.Count == 0)//1.到达蓝门 2.无路可走
-            {
-                敌人.Velocity = Vector2.Zero;
-                状态机管理器.切换状态("空闲状态");
-            }
+            if (敌人.路径点Array.Count == 0)    // 1.到达蓝门 2.无路可走
+                状态机管理器.切换状态("敌人_空闲状态");
             else 敌人.Velocity = 敌人.GlobalPosition.DirectionTo(敌人.下一个路径点) * 敌人.移动速度;
         }
     }
+
+    public override void 退出状态()
+    {
+        base.退出状态();
+
+        敌人.Velocity = Vector2.Zero;
+    }
+
 
 }

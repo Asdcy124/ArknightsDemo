@@ -1,9 +1,9 @@
 [gd_resource type="TileSet" format=3 uid="uid://bivv422ftl4qo"]
 
-[ext_resource type="Texture2D" uid="uid://ctrwnlbh6id00" path="res://资源/tilemap_packed.png" id="1_mev60"]
+[ext_resource type="Texture2D" uid="uid://ctrwnlbh6id00" path="res://资源/tilemap_packed.png" id="1_1lg45"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_enhk4"]
-texture = ExtResource("1_mev60")
+texture = ExtResource("1_1lg45")
 margins = Vector2i(1, 1)
 separation = Vector2i(2, 2)
 texture_region_size = Vector2i(14, 14)
