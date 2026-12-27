@@ -31,7 +31,6 @@ public partial class 角色 : 战斗单元
 
         再部署时间 = 源数据.再部署时间;
         部署费用 = 源数据.部署费用;
-        攻击间隔 = 源数据.攻击间隔;
         最大阻挡数 = 源数据.阻挡数;
         攻击范围 = 源数据.攻击范围;
 
@@ -47,7 +46,6 @@ public partial class 角色 : 战斗单元
 
 
 
-    public float 攻击间隔;
 
     public Array<Vector2I> 攻击范围;
     #endregion

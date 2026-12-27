@@ -14,6 +14,9 @@ script = ExtResource("1_5ltqj")
 [node name="图像" parent="." index="0" unique_id=1752514267]
 scale = Vector2(0.4, 0.4)
 
+[node name="CollisionShape2D" parent="." index="1" unique_id=722023956]
+visible = false
+
 [node name="状态机管理器" parent="." index="2" unique_id=2034575008 node_paths=PackedStringArray("初始状态")]
 "初始状态" = NodePath("敌人_空闲状态")
 

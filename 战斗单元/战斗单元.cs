@@ -22,12 +22,14 @@ public partial class 战斗单元 : CharacterBody2D
         当前攻击力 = 源数据.攻击力;
         当前防御力 = 源数据.防御力;
         当前法术抗性 = 源数据.法术抗性;
+
+        攻击间隔 = 源数据.攻击间隔;
         #endregion
     }
 
     #region 战斗相关
 
-    #region 基础属性
+    #region 属性
     public ProgressBar 血条;
     public int 最大生命值;
     public int 当前生命值
@@ -69,6 +71,9 @@ public partial class 战斗单元 : CharacterBody2D
     public int 当前攻击力;
     public int 当前防御力;
     public int 当前法术抗性;
+
+
+    public float 攻击间隔;
     #endregion
 
     public virtual void 受到伤害(战斗单元 攻击者, int 伤害量)
