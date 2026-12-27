@@ -6,12 +6,26 @@ using Godot.Collections;
 public partial class 敌人 : 战斗单元
 {
     #region 敌人数据资源
-    [Export] public new 敌人数据资源 源数据;
+    [Export]
+    public new 敌人数据资源 源数据
+    {
+        get;
+        set
+        {
+            if (field == value) return;
+
+            field = value;
+            base.源数据 = value;
+        }
+    }
+
     public float 移动速度 = 16f;
     #endregion
 
     public override void _Ready()
     {
+        base._Ready();
+        
         到达蓝门 += On_到达蓝门;
 
         状态机管理器 = GetNode<状态机管理器>("状态机管理器");
@@ -57,18 +71,6 @@ public partial class 敌人 : 战斗单元
 
     public 状态机管理器 状态机管理器;
 
-    #region 战斗相关
-    public 角色战斗属性 战斗属性;
-    public void 受到伤害(角色 攻击者, int 伤害量)
-    {
-        // 战斗属性.当前生命值 -= 伤害量;
-        QueueFree();
-    }
-
-    public void 造成伤害(角色 被攻击者)
-    {
-        被攻击者.受到伤害(this, 战斗属性.当前攻击力);
-    }
 
     public void 阻挡开始(角色 角色)
     {
@@ -79,8 +81,6 @@ public partial class 敌人 : 战斗单元
     {
         状态机管理器.切换状态("敌人_空闲状态");
     }
-    #endregion
-
 
 
 }

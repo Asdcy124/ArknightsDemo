@@ -3,7 +3,7 @@
 [ext_resource type="TileSet" uid="uid://bivv422ftl4qo" path="res://资源/瓦片图集_14仿16.tres" id="1_oyh54"]
 [ext_resource type="Script" uid="uid://kn8fe51soqv6" path="res://游戏场景/游戏场景摄像机.cs" id="2_enhk4"]
 [ext_resource type="PackedScene" uid="uid://b6gbtbts53taq" path="res://战斗单元/敌人/敌人数据资源/地面/老鼠.tscn" id="3_bgeyi"]
-[ext_resource type="PackedScene" uid="uid://dyidt8ym3t5wn" path="res://战斗单元/角色/角色数据资源/重装/黑角.tscn" id="3_jfykp"]
+[ext_resource type="PackedScene" uid="uid://bgmscn01ndhab" path="res://战斗单元/角色/角色数据资源/重装/黑角.tscn" id="3_jfykp"]
 [ext_resource type="PackedScene" uid="uid://bvxgkmq8uhnpx" path="res://敌人生成器/敌人生成器.tscn" id="4_jdg3v"]
 [ext_resource type="Script" uid="uid://cws0ybjbvtkf3" path="res://敌人生成器/敌人生成器资源.cs" id="5_e5tje"]
 
@@ -81,7 +81,7 @@ gizmo_extents = 8.0
 [node name="友方" type="Node2D" parent="." unique_id=2071487813]
 metadata/_edit_lock_ = true
 
-[node name="黑角" parent="友方" unique_id=2083507985 instance=ExtResource("3_jfykp")]
+[node name="黑角" parent="友方" unique_id=547516177 instance=ExtResource("3_jfykp")]
 position = Vector2(72, 40)
 
 [node name="敌方" type="Node2D" parent="." unique_id=511959429]

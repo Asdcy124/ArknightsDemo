@@ -13,6 +13,5 @@ script = ExtResource("1_1x8li")
 "图像" = SubResource("AtlasTexture_d7ayf")
 "名称" = "老鼠"
 "生命值" = 500
-"攻击力" = 100
-"防御力" = 50
+"攻击力" = 150
 metadata/_custom_type_script = "uid://5yaeilci44lf"
