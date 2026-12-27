@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="敌人数据资源" format=3 uid="uid://bvmcesalm1b6c"]
+
+[ext_resource type="Script" uid="uid://5yaeilci44lf" path="res://战斗单元/敌人/敌人数据资源/敌人数据资源.cs" id="1_1x8li"]
+[ext_resource type="Texture2D" uid="uid://ctrwnlbh6id00" path="res://资源/tilemap_packed.png" id="2_d7ayf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7ayf"]
+atlas = ExtResource("2_d7ayf")
+region = Rect2(48, 160, 16, 16)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_1x8li")
+"图像" = SubResource("AtlasTexture_d7ayf")
+"名称" = "老鼠"
+"生命值" = 500
+"攻击力" = 100
+"防御力" = 50
+metadata/_custom_type_script = "uid://5yaeilci44lf"

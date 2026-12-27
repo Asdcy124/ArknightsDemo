@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ygplg0jj28tm"]
+
+[ext_resource type="Script" uid="uid://dmwvpt782brh2" path="res://战斗单元/战斗单元.cs" id="1_5qxuq"]
+[ext_resource type="Script" uid="uid://cb72u72twrbvc" path="res://状态机/状态机管理器.cs" id="2_8qkfo"]
+
+[node name="战斗单元" type="CharacterBody2D" unique_id=547516177]
+collision_layer = 0
+script = ExtResource("1_5qxuq")
+
+[node name="图像" type="Sprite2D" parent="." unique_id=1752514267]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=722023956]
+
+[node name="状态机管理器" type="Node" parent="." unique_id=2034575008]
+script = ExtResource("2_8qkfo")
+metadata/_custom_type_script = "uid://cb72u72twrbvc"

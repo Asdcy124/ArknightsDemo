@@ -15,6 +15,10 @@ run/main_scene="uid://c8dfsvjgoucou"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="uid://brpu5vuwujs5b"
 
+[autoload]
+
+"事件总线"="*uid://crswf6sjc2dcr"
+
 [display]
 
 window/size/viewport_width=640
@@ -31,10 +35,10 @@ project/assembly_name="Arknights"
 [file_customization]
 
 folder_colors={
-"res://角色/角色数据资源/先锋/": "green",
-"res://角色/角色数据资源/特种/": "green",
-"res://角色/角色数据资源/近卫/": "green",
-"res://角色/角色数据资源/重装/": "green"
+"res://战斗单元/角色/角色数据资源/先锋/": "green",
+"res://战斗单元/角色/角色数据资源/特种/": "green",
+"res://战斗单元/角色/角色数据资源/近卫/": "green",
+"res://战斗单元/角色/角色数据资源/重装/": "green"
 }
 
 [layer_names]

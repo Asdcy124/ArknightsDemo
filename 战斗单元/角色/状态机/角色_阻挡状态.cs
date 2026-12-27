@@ -12,7 +12,7 @@ public partial class 角色_阻挡状态 : 角色状态机
             return;
         }
 
-        攻击间隔 += delta;
+        //攻击间隔 += delta;
         if (攻击间隔 >= 角色.战斗属性.攻击间隔)
         {
             攻击间隔 = 0;

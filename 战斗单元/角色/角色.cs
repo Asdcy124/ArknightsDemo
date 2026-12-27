@@ -1,12 +1,10 @@
 using Godot;
 using System;
 
-public partial class 角色 : Area2D
+public partial class 角色 : 战斗单元
 {
-    [Export] public 角色数据资源 源数据;
+    [Export] public new 角色数据资源 源数据;
     public 角色战斗属性 战斗属性;
-
-    public Sprite2D 图像;
 
     public override void _Ready()
     {
@@ -20,23 +18,34 @@ public partial class 角色 : Area2D
 
 
     public 状态机管理器 状态机管理器;
-    public void On_BodyEntered(Node2D body)
+    public void On_阻挡判断器_BodyEntered(Node2D body)
     {
         if (body is 敌人 敌人)
         {
+            //事件总线.全局单例.EmitSignal(事件总线.SignalName.阻挡开始, this, 敌人);
+            if (战斗属性.当前阻挡数 >= 战斗属性.最大阻挡数)
+            {
+                return;
+            }
             战斗属性.当前阻挡数++;
             战斗属性.阻挡的敌人Array.Add(敌人);
             状态机管理器.切换状态("角色_阻挡状态");
 
-            敌人.受到阻挡(this);
+            敌人.阻挡开始(this);
         }
     }
-    public void On_BodyExited(Node2D body)
+    public void On_阻挡判断器_BodyExited(Node2D body)
     {
         if (body is 敌人 敌人)
         {
+            if (!战斗属性.阻挡的敌人Array.Contains(敌人))
+            {
+                return;
+            }
             战斗属性.当前阻挡数--;
             战斗属性.阻挡的敌人Array.Remove(敌人);
+
+            敌人.阻挡结束(this);
         }
     }
 

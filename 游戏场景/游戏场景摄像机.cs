@@ -8,7 +8,6 @@ public partial class 游戏场景摄像机 : Camera2D
 
     [ExportToolButton("更新摄像机位置")]
     public Callable 更新摄像机位置按钮 => Callable.From(更新摄像机位置);
-
     public void 更新摄像机位置()
     {
         if (瓦片地图 == null)
