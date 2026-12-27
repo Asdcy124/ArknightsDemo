@@ -8,10 +8,11 @@
 
 [node name="敌人" unique_id=547516177 instance=ExtResource("1_q4xes")]
 collision_layer = 2
+collision_mask = 1
 script = ExtResource("1_5ltqj")
 
 [node name="图像" parent="." index="0" unique_id=1752514267]
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.4, 0.4)
 
 [node name="状态机管理器" parent="." index="2" unique_id=2034575008 node_paths=PackedStringArray("初始状态")]
 "初始状态" = NodePath("敌人_空闲状态")

@@ -10,7 +10,7 @@ region = Rect2(48, 160, 16, 16)
 filter_clip = true
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0c5cq"]
-radius = 4.0
+radius = 3.0
 
 [node name="老鼠" unique_id=547516177 instance=ExtResource("1_h4bsk")]
 "源数据" = ExtResource("2_na43d")

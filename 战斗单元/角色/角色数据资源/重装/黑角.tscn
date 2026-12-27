@@ -14,3 +14,6 @@ region = Rect2(0, 128, 16, 16)
 
 [node name="图像" parent="." index="0" unique_id=1752514267]
 texture = SubResource("AtlasTexture_gfuk0")
+
+[node name="血条" parent="." index="4" unique_id=2014358475]
+z_index = 1

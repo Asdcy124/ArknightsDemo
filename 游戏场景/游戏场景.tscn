@@ -31,6 +31,18 @@ script = ExtResource("5_e5tje")
 "时间" = 12.5
 metadata/_custom_type_script = "uid://cws0ybjbvtkf3"
 
+[sub_resource type="Resource" id="Resource_0c5cq"]
+script = ExtResource("5_e5tje")
+"敌人" = ExtResource("3_bgeyi")
+"时间" = 30.0
+metadata/_custom_type_script = "uid://cws0ybjbvtkf3"
+
+[sub_resource type="Resource" id="Resource_jfykp"]
+script = ExtResource("5_e5tje")
+"敌人" = ExtResource("3_bgeyi")
+"时间" = 32.0
+metadata/_custom_type_script = "uid://cws0ybjbvtkf3"
+
 [sub_resource type="Curve2D" id="Curve2D_bgeyi"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 152, 56, 0, 0, 0, 0, 120, 56, 0, 0, 0, 0, 120, 40, 0, 0, 0, 0, 136, 40, 0, 0, 0, 0, 136, 56, 0, 0, 0, 0, 120, 56, 0, 0, 0, 0, 120, 40, 0, 0, 0, 0, 72, 40, 0, 0, 0, 0, 72, 56, 0, 0, 0, 0, 40, 56, 0, 0, 0, 0, 40, 40, 0, 0, 0, 0, 24, 40)
@@ -41,8 +53,8 @@ point_count = 12
 metadata/_edit_lock_ = true
 
 [node name="游戏场景摄像机" type="Camera2D" parent="." unique_id=699347872 node_paths=PackedStringArray("瓦片地图")]
-position = Vector2(93.5, 51)
-zoom = Vector2(2, 2)
+position = Vector2(88, 48)
+zoom = Vector2(3, 3)
 script = ExtResource("2_enhk4")
 "瓦片地图" = NodePath("../瓦片地图")
 
@@ -92,7 +104,7 @@ metadata/_edit_lock_ = true
 "初始红门位置" = NodePath("../红蓝门/红门")
 "目标蓝门标记点" = NodePath("../红蓝门/蓝门")
 "路径" = NodePath("敌人路径")
-"敌人生成器资源Array" = Array[Object]([SubResource("Resource_e5tje"), SubResource("Resource_mqkym"), SubResource("Resource_bweqq"), SubResource("Resource_2y70c")])
+"敌人生成器资源Array" = Array[Object]([SubResource("Resource_e5tje"), SubResource("Resource_mqkym"), SubResource("Resource_bweqq"), SubResource("Resource_2y70c"), SubResource("Resource_0c5cq"), SubResource("Resource_jfykp")])
 metadata/_edit_lock_ = true
 
 [node name="敌人路径" type="Path2D" parent="敌人生成器" unique_id=1499454520]

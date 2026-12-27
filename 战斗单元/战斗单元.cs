@@ -14,7 +14,11 @@ public partial class 战斗单元 : CharacterBody2D
         图像.Texture = 源数据.图像;
 
         #region 属性
+        血条 = GetNode<ProgressBar>("血条");
         当前生命值 = 最大生命值 = 源数据.生命值;
+        血条.MaxValue = 最大生命值; 血条.Value = 当前生命值;
+        血条.Hide();
+
         当前攻击力 = 源数据.攻击力;
         当前防御力 = 源数据.防御力;
         当前法术抗性 = 源数据.法术抗性;
@@ -24,6 +28,7 @@ public partial class 战斗单元 : CharacterBody2D
     #region 战斗相关
 
     #region 基础属性
+    public ProgressBar 血条;
     public int 最大生命值;
     public int 当前生命值
     {
@@ -34,18 +39,27 @@ public partial class 战斗单元 : CharacterBody2D
             field = Math.Clamp(value, 0, 最大生命值);
             if (field == 旧) return;
 
-            else if (field < 旧)
-            {
-                GD.Print($"{Name} 失去了 {Math.Abs(field - 旧)} 点生命值");
-            }
-            else
-            {
-                GD.Print($"{Name} 恢复了 {Math.Abs(field - 旧)} 点生命值");
-            }
+            // else if (field < 旧)
+            // {
+            //     GD.Print($"{Name} 失去了 {Math.Abs(field - 旧)} 点生命值");
+            // }
+            // else
+            // {
+            //     GD.Print($"{Name} 恢复了 {Math.Abs(field - 旧)} 点生命值");
+            // }
+
+            血条.Value = field;
+            血条.Show();
 
             if (field == 0)
             {
-                GD.Print($"{Name} 死了");
+                // 名称特殊处理, 避免这种情况 @CharacterBody2D@2 
+                string name = Name;
+                int index = name.LastIndexOf('@');
+                if (index != -1)
+                    name = 源数据.名称 + name.Substring(index + 1);
+
+                GD.Print($"{name} 死了");
                 QueueFree();
             }
         }
