@@ -13,11 +13,12 @@ public partial class 战斗单元 : CharacterBody2D
         图像 = GetNode<Sprite2D>("图像");
         图像.Texture = 源数据.图像;
 
-        // 战斗属性 = new(源数据);
+        #region 属性
         当前生命值 = 最大生命值 = 源数据.生命值;
         当前攻击力 = 源数据.攻击力;
         当前防御力 = 源数据.防御力;
         当前法术抗性 = 源数据.法术抗性;
+        #endregion
     }
 
     #region 战斗相关
@@ -56,7 +57,6 @@ public partial class 战斗单元 : CharacterBody2D
     public int 当前法术抗性;
     #endregion
 
-    public 角色战斗属性 战斗属性;
     public virtual void 受到伤害(战斗单元 攻击者, int 伤害量)
     {
         伤害量 -= 当前防御力;

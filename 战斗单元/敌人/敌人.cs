@@ -25,17 +25,16 @@ public partial class 敌人 : 战斗单元
     public override void _Ready()
     {
         base._Ready();
-        
+
         到达蓝门 += On_到达蓝门;
 
         状态机管理器 = GetNode<状态机管理器>("状态机管理器");
 
         if (初始红门位置 != null) GlobalPosition = 初始红门位置.GlobalPosition;
 
+        //初始化路径
         for (int i = 0; i < 路径.Curve.PointCount; i++)
             路径点Array.Add(路径.ToGlobal(路径.Curve.GetPointPosition(i)));
-        if (路径点Array.Count > 0)
-            Velocity = GlobalPosition.DirectionTo(下一个路径点) * 移动速度;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -63,7 +62,7 @@ public partial class 敌人 : 战斗单元
     [Signal] public delegate void 到达蓝门EventHandler();
     public void On_到达蓝门()
     {
-        GD.Print("到达蓝门");
+        GD.Print($"{Name} 到达蓝门");
         QueueFree();
     }
 
