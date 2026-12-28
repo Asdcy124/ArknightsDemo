@@ -7,6 +7,8 @@ public partial class 战斗单元 : CharacterBody2D
     [ExportGroup("源数据")]
     [Export] public 战斗单元数据资源 源数据;
 
+    public 状态机管理器 状态机管理器;
+
     public Sprite2D 图像;
     public override void _Ready()
     {

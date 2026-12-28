@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bkunewkue3lsx"]
+
+[ext_resource type="PackedScene" uid="uid://du7c2qnggilg" path="res://战斗单元/角色/角色数据资源/术士/术士.tscn" id="1_gxtgd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxtgd"]
+size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a20df"]
+size = Vector2(16, 16)
+
+[node name="扩散术士" unique_id=547516177 instance=ExtResource("1_gxtgd")]
+
+[node name="碰撞形状" parent="攻击范围判断器" parent_id_path=PackedInt32Array(227112072) index="0" unique_id=555459552]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_gxtgd")
+
+[node name="碰撞形状2" type="CollisionShape2D" parent="攻击范围判断器" parent_id_path=PackedInt32Array(227112072) index="1" unique_id=1520668851]
+position = Vector2(32, 0)
+shape = SubResource("RectangleShape2D_a20df")
+debug_color = Color(1, 0, 0.23529412, 0.41960785)

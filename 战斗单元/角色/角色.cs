@@ -1,6 +1,7 @@
 using Godot;
 using Godot.Collections;
 using System;
+using System.Collections.Generic;
 
 public partial class 角色 : 战斗单元
 {
@@ -17,7 +18,6 @@ public partial class 角色 : 战斗单元
         }
     }
 
-
     public override void _Ready()
     {
         base._Ready();
@@ -25,20 +25,18 @@ public partial class 角色 : 战斗单元
         图像 = GetNode<Sprite2D>("图像");
         图像.Texture = 源数据.图像;
 
-        状态机管理器 = GetNode<状态机管理器>("状态机管理器");
+        状态机管理器 = GetNode<角色状态机管理器>("状态机管理器");
 
         #region 属性
 
         再部署时间 = 源数据.再部署时间;
         部署费用 = 源数据.部署费用;
         最大阻挡数 = 源数据.阻挡数;
-        攻击范围 = 源数据.攻击范围;
 
         #endregion
     }
 
-
-    public 状态机管理器 状态机管理器;
+    public new 角色状态机管理器 状态机管理器;
 
     #region 属性
     public int 再部署时间;
@@ -47,7 +45,6 @@ public partial class 角色 : 战斗单元
 
 
 
-    public Array<Vector2I> 攻击范围;
     #endregion
 
     #region 阻挡
@@ -149,7 +146,33 @@ public partial class 角色 : 战斗单元
     }
     #endregion
 
-    #region 战斗相关
+    #region 攻击范围
+    public Array<敌人> 攻击范围内的敌人Array = new();
+    public void On_攻击范围判断器_BodyEntered(Node2D body)
+    {
+        if (body is 敌人 敌人)
+        {
+            if (攻击范围内的敌人Array.Contains(敌人))
+                return;
+
+            攻击范围内的敌人Array.Add(敌人);
+            状态机管理器.切换状态("角色_攻击状态");
+        }
+    }
+    public void On_攻击范围判断器_BodyExited(Node2D body)
+    {
+        if (body is 敌人 敌人)
+        {
+            if (!攻击范围内的敌人Array.Contains(敌人))
+            {
+                GD.PrintErr("完啦, 你又干啥啦? 敌人走出范围了, Array里竟然没有?");
+                return;
+            }
+
+            攻击范围内的敌人Array.Remove(敌人);
+        }
+    }
+
     #endregion
 
 }

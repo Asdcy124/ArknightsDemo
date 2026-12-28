@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="角色数据资源" format=3 uid="uid://caoyi31nms0os"]
+
+[ext_resource type="Script" uid="uid://b6b477v52eya6" path="res://战斗单元/角色/角色数据资源/角色数据资源.cs" id="1_uci4t"]
+[ext_resource type="Texture2D" uid="uid://ctrwnlbh6id00" path="res://资源/tilemap_packed.png" id="2_g35eu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqkym"]
+atlas = ExtResource("2_g35eu")
+region = Rect2(0, 112, 16, 16)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_uci4t")
+"部署费用" = 20
+"阻挡数" = 1
+"攻击范围" = Array[Vector2i]([Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(2, 0)])
+"图像" = SubResource("AtlasTexture_mqkym")
+"名称" = "F12"
+"生命值" = 1000
+"攻击力" = 200
+"防御力" = 50
+"法术抗性" = 10
+"攻击间隔" = 2.5
+metadata/_custom_type_script = "uid://b6b477v52eya6"

@@ -2,14 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://ygplg0jj28tm" path="res://战斗单元/战斗单元.tscn" id="1_6854t"]
 [ext_resource type="Script" uid="uid://bvfr0ofjk6wjp" path="res://战斗单元/角色/角色.cs" id="1_hs38e"]
+[ext_resource type="Script" uid="uid://cgu60lcsil546" path="res://战斗单元/角色/状态机/角色状态机管理器.cs" id="3_5sfmy"]
 [ext_resource type="Script" uid="uid://dq5lslnv2mj6d" path="res://战斗单元/角色/状态机/角色_空闲状态.cs" id="4_4mw03"]
 [ext_resource type="Script" uid="uid://cri3v7dmifmpy" path="res://战斗单元/角色/状态机/角色_阻挡状态.cs" id="5_7a4sp"]
+[ext_resource type="Script" uid="uid://c3mfk6dx5lagy" path="res://战斗单元/角色/状态机/角色_攻击状态.cs" id="5_a20df"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w53dc"]
 size = Vector2(15, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gfuk0"]
 size = Vector2(15, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a20df"]
+size = Vector2(16, 16)
 
 [node name="角色" unique_id=547516177 instance=ExtResource("1_6854t")]
 collision_layer = 4
@@ -24,6 +29,7 @@ visible = false
 shape = SubResource("RectangleShape2D_w53dc")
 
 [node name="状态机管理器" parent="." index="2" unique_id=2034575008 node_paths=PackedStringArray("初始状态")]
+script = ExtResource("3_5sfmy")
 "初始状态" = NodePath("角色_空闲状态")
 
 [node name="角色_空闲状态" type="Node" parent="状态机管理器" index="0" unique_id=336238826]
@@ -32,6 +38,10 @@ metadata/_custom_type_script = "uid://bydt0a3mofqum"
 
 [node name="角色_阻挡状态" type="Node" parent="状态机管理器" index="1" unique_id=49924422]
 script = ExtResource("5_7a4sp")
+metadata/_custom_type_script = "uid://bydt0a3mofqum"
+
+[node name="角色_攻击状态" type="Node" parent="状态机管理器" index="2" unique_id=134744191]
+script = ExtResource("5_a20df")
 metadata/_custom_type_script = "uid://bydt0a3mofqum"
 
 [node name="阻挡判断器" type="Area2D" parent="." index="3" unique_id=1966932708]
@@ -46,5 +56,15 @@ shape = SubResource("RectangleShape2D_gfuk0")
 offset_top = 6.0
 offset_bottom = 7.0
 
+[node name="攻击范围判断器" type="Area2D" parent="." index="5" unique_id=227112072]
+collision_layer = 0
+collision_mask = 2
+
+[node name="碰撞形状" type="CollisionShape2D" parent="攻击范围判断器" index="0" unique_id=555459552]
+shape = SubResource("RectangleShape2D_a20df")
+debug_color = Color(1, 0, 0.23529412, 0.41960785)
+
 [connection signal="body_entered" from="阻挡判断器" to="." method="On_阻挡判断器_BodyEntered"]
 [connection signal="body_exited" from="阻挡判断器" to="." method="On_阻挡判断器_BodyExited"]
+[connection signal="body_entered" from="攻击范围判断器" to="." method="On_攻击范围判断器_BodyEntered"]
+[connection signal="body_exited" from="攻击范围判断器" to="." method="On_攻击范围判断器_BodyExited"]

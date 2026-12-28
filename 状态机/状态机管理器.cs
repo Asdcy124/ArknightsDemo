@@ -21,7 +21,7 @@ public partial class 状态机管理器 : Node
     public 状态机[] 状态机数组;
     public Dictionary<string, 状态机> 状态机字典;
     public 状态机 当前状态;
-    public void 切换状态(string 下个状态)
+    public virtual void 切换状态(string 下个状态)
     {
         if (!状态机字典.ContainsKey(下个状态))
         {

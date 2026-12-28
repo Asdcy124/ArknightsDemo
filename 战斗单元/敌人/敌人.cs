@@ -68,7 +68,7 @@ public partial class 敌人 : 战斗单元
 
     #endregion
 
-    public 状态机管理器 状态机管理器;
+    // public 状态机管理器 状态机管理器;
 
     public 角色 阻挡的角色;
     public void 阻挡开始(角色 角色)

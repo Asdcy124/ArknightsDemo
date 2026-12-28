@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b2ehkdilkwf3o"]
+
+[ext_resource type="PackedScene" uid="uid://bkunewkue3lsx" path="res://战斗单元/角色/角色数据资源/术士/扩散术士/扩散术士.tscn" id="1_8c1ba"]
+[ext_resource type="Texture2D" uid="uid://ctrwnlbh6id00" path="res://资源/tilemap_packed.png" id="2_ce8ge"]
+[ext_resource type="Resource" uid="uid://caoyi31nms0os" path="res://战斗单元/角色/角色数据资源/术士/扩散术士/F12.tres" id="2_gi17b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nxmv"]
+atlas = ExtResource("2_ce8ge")
+region = Rect2(0, 112, 16, 16)
+filter_clip = true
+
+[node name="F12" unique_id=547516177 instance=ExtResource("1_8c1ba")]
+"源数据" = ExtResource("2_gi17b")
+"源数据" = ExtResource("2_gi17b")
+
+[node name="图像" parent="." index="0" unique_id=1752514267]
+texture = SubResource("AtlasTexture_3nxmv")
